@@ -1,0 +1,5 @@
+{
+  "root_node_ips": [{ "Ip": "<PUBLIC_PEER_IP>" }],
+  "try_new_peers": false,
+  "chain": "Mainnet"
+}
