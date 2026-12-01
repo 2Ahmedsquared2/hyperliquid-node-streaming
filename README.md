@@ -80,7 +80,7 @@ It only touches regular files under `$HL_DATA` (default `~/hl/data`) subfolders 
 
 ## 6. Capture: node vs public WebSocket
 
-[`scripts/capture.py`](scripts/capture.py) (standard library only, Python 3.10+) tails the newest hourly file of the node's fills output, subscribes to the public `trades` WebSocket for every coin, joins by fill `tid`, and writes one row per node block. Both sides are stamped with the same host clock, so run it on the node itself and keep the clock synced (chrony).
+[`scripts/capture.py`](scripts/capture.py) (standard library only, Python 3.10+) tails the newest hourly file of the node's fills output, subscribes to the public `trades` WebSocket for every perp, joins by fill `tid`, and writes one row per node block. Both sides are stamped with the same host clock, so run it on the node itself and keep the clock synced (chrony).
 
 ```bash
 # batched node

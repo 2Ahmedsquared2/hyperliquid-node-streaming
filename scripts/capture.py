@@ -167,6 +167,20 @@ def encode_ws_text(txt: str) -> bytes:
     return b"\x81" + hdr + m + bytes(b ^ m[i % 4] for i, b in enumerate(d))
 
 
+def read_http_head(recv, max_bytes: int = 16384):
+    """Read until the end of the HTTP header; raise if the peer closes or sends too much."""
+    r = b""
+    while b"\r\n\r\n" not in r:
+        chunk = recv(4096)
+        if not chunk:
+            raise ConnectionError("connection closed during handshake")
+        r += chunk
+        if len(r) > max_bytes:
+            raise ConnectionError("handshake header too large")
+    head, rest = r.split(b"\r\n\r\n", 1)
+    return head, rest
+
+
 def ws_connect():
     s = socket.create_connection((WS_HOST, 443), timeout=10)
     s = ssl.create_default_context().wrap_socket(s, server_hostname=WS_HOST)
@@ -174,10 +188,7 @@ def ws_connect():
     s.sendall((f"GET /ws HTTP/1.1\r\nHost: {WS_HOST}\r\nUpgrade: websocket\r\n"
                f"Connection: Upgrade\r\nSec-WebSocket-Key: {key}\r\n"
                "Sec-WebSocket-Version: 13\r\n\r\n").encode())
-    r = b""
-    while b"\r\n\r\n" not in r:
-        r += s.recv(4096)
-    head, rest = r.split(b"\r\n\r\n", 1)
+    head, rest = read_http_head(s.recv)
     if b" 101 " not in head.split(b"\r\n")[0]:
         raise ConnectionError(head[:80])
     s.settimeout(5)

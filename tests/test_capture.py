@@ -94,3 +94,21 @@ def test_newest_file(tmp_path):
         (tmp_path / d / h).write_text("")
     assert c.newest_file(str(tmp_path)).endswith("20250102/10")
     assert c.newest_file(str(tmp_path / "nope")) is None
+
+
+def test_read_http_head_closed_raises():
+    import pytest
+    with pytest.raises(ConnectionError):
+        c.read_http_head(lambda n: b"")
+
+
+def test_read_http_head_too_large_raises():
+    import pytest
+    with pytest.raises(ConnectionError):
+        c.read_http_head(lambda n: b"x" * n, max_bytes=100)
+
+
+def test_read_http_head_ok():
+    chunks = iter([b"HTTP/1.1 101 OK\r\nA: b\r\n", b"\r\nrest"])
+    head, rest = c.read_http_head(lambda n: next(chunks))
+    assert head.startswith(b"HTTP/1.1 101") and rest == b"rest"
