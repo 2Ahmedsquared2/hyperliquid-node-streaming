@@ -66,7 +66,7 @@ By default the node gossips with a changing set of peers. To pin a public peer, 
 
 Replace `<PUBLIC_PEER_IP>` with a peer you have chosen; `setup-node.sh <ip>` writes the same file. Restart the node after changing it. Peer choice affects latency, so measure with your peer, not mine.
 
-**Paid peering.** Paid peering such as [0xArchive](https://0xarchive.io) costs about $200/month per node IP and would likely be faster. This is an estimate, not a measurement: I did not test it, so there is no number here.
+**Paid peering.** Paid peering such as [0xArchive](https://0xarchive.io) costs about $200/month per node IP and would likely be faster. I did not test it. The only figure is vendor-reported (see section 7), not measured by me.
 
 ## 5. Disk pruning
 
@@ -112,7 +112,7 @@ Open question: **is running your own Hyperliquid node worth it?** That the node 
 > 2. Default peer vs pinned peer vs public.
 > 3. Pinned peer, batched vs streaming output.
 >
-> Estimate, **not measured**: a paid peer (see section 4). Vendor-reported only (~300-340 ms median lead over the public feed, 0xArchive); no independent source exists, and I publish no number of my own.
+> Estimate, **not measured**: a paid peer (see section 4). Vendor-reported ~300-340 ms median lead over the public feed (0xArchive tweets, 28 Oct and 16 Nov), not measured by us. It is a pending-order (mempool) lead, not a finished-block lead, so it is not comparable with the block-lead numbers here.
 
 ### Is it worth it?
 
