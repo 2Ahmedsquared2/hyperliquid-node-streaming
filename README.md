@@ -37,22 +37,22 @@ The script refuses to run as root and uses no `sudo`; the only thing it needs fr
 
 Two modes. Output lands in `~/hl/data/`.
 
-**Batched (default)** – the node writes fills in buffered batches:
+**Batched** – the node writes fills in buffered per-block batches:
 
 ```bash
-cd ~/hl && ./hl-visor run-non-validator --write-fills --write-order-statuses --serve-info
+cd ~/hl && ./hl-visor run-non-validator --write-trades --write-fills --write-order-statuses --write-raw-book-diffs --replica-cmds-style actions-and-responses --batch-by-block
 # read: ~/hl/data/node_fills_by_block/hourly/<YYYYMMDD>/<hour>
 ```
 
 **Streaming** – each block's data is written as soon as it is produced, unbuffered:
 
 ```bash
-cd ~/hl && ./hl-visor run-non-validator --write-fills --write-order-statuses --serve-info \
+cd ~/hl && ./hl-visor run-non-validator --write-trades --write-fills --write-order-statuses --write-raw-book-diffs --replica-cmds-style actions-and-responses \
     --stream-with-block-info --disable-output-file-buffering
 # read: ~/hl/data/node_fills_streaming/hourly/<YYYYMMDD>/<hour>
 ```
 
-Run it under tmux/screen or a user-level service so it survives your SSH session. Flag names follow the hl-visor build I used; run `./hl-visor run-non-validator --help` if yours differs.
+Run it under tmux/screen or a user-level service so it survives your SSH session. These are the flags used on the measurement box (both modes share the same write flags; only `--batch-by-block` vs `--stream-with-block-info --disable-output-file-buffering` differs); run `./hl-visor run-non-validator --help` if yours differs.
 
 ## 4. Peers
 

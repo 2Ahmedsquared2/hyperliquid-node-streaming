@@ -42,9 +42,9 @@ Installed to $HL_HOME. Start the node (see README for the two modes):
 
   cd $HL_HOME
   # batched default:
-  ./hl-visor run-non-validator --write-fills --write-order-statuses --serve-info
+  ./hl-visor run-non-validator --write-trades --write-fills --write-order-statuses --write-raw-book-diffs --replica-cmds-style actions-and-responses --batch-by-block
   # streaming:
-  ./hl-visor run-non-validator --write-fills --write-order-statuses --serve-info \\
+  ./hl-visor run-non-validator --write-trades --write-fills --write-order-statuses --write-raw-book-diffs --replica-cmds-style actions-and-responses \\
       --stream-with-block-info --disable-output-file-buffering
 
 Keep it alive with tmux/screen or a systemd user service.
