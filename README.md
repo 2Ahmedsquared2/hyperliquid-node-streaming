@@ -64,7 +64,7 @@ By default the node gossips with a changing set of peers. To pin a public peer, 
 
 Replace `<PUBLIC_PEER_IP>` with a peer you have chosen; `setup-node.sh <ip>` writes the same file. Restart the node after changing it. Peer choice affects latency, so measure with your peer, not mine.
 
-**Paid peering.** Paid peering such as [0xArchive](https://0xarchive.io) costs about $200/month per node IP and would likely be faster. I did not measure it, so there is no number here.
+**Paid peering.** Paid peering such as [0xArchive](https://0xarchive.io) costs about $200/month per node IP and would likely be faster. This is an estimate, not a measurement: I did not test it, so there is no number here.
 
 ## 5. Disk pruning
 
@@ -103,7 +103,21 @@ Options: `--data-dir` (default `~/hl/data`), `--coins BTC,ETH` (default `all`), 
 
 ## 7. Results
 
-> TODO: measured numbers (batched vs streaming, peer used, sample size, run dates) will be added when the study finishes.
+Open question: **is running your own Hyperliquid node worth it?** That the node beats the public API is the premise here, not the finding. Unit of analysis is the run (at least 5 interleaved runs per setup). Report p50, p90, p99 and the share of blocks where the node was first; the claim is a lead in the slow tail, not a typical lead.
+
+> TODO: numbers will be added when the study finishes. Measured comparisons:
+> 1. Node vs public SDK/API (baseline).
+> 2. Default peer vs pinned peer vs public.
+> 3. Pinned peer, batched vs streaming output.
+>
+> Estimate, **not measured**: a paid peer (see section 4). Its gain stays blank until it has a cited source.
+
+### Is it worth it?
+
+- **Data:** the node gives L4 (full order book) data and fills, which enables strategies the public feed cannot.
+- **HFT:** clearly worth it.
+- **Medium frequency:** probably not for latency. Worth it only if you need L4 data, which you can also buy from a provider such as 0xArchive, possibly for less.
+- **Cost:** compute, storage and transfer, see the cost table in section 1, against provider prices.
 
 ## Tests
 
