@@ -66,6 +66,14 @@ Put in a peer you picked yourself; `setup-node.sh <ip>` writes the same file. Re
 
 I did not test paid peering. [0xArchive](https://0xarchive.io) sells it for about $200 per node IP per month and says it is faster. That figure is theirs, see section 7.
 
+### Peer ranking and rotation
+
+`scripts/peer_rank.py trial` tries each candidate peer on its own for a few minutes (restart the node with only that peer, wait until it is live, run `capture.py`), scores it by median lead over the public WebSocket, share of blocks the node saw first, and node arrival minus block time, and writes the top 3 into the gossip file in rank order. A peer that answers "Peer full" is logged and skipped. The node-specific steps are shell commands you pass in (`--restart-cmd`, `--live-cmd`, `--full-cmd`), so nothing is hardcoded.
+
+`scripts/peer_health.py` watches a stream of `recv_time_ms,lead_ms` lines. It cuts it into windows of 140 matched blocks (about 10 s) and counts how many the node saw first. The test is H0 p=0.6 against H1 p=0.4; a window is flagged when that count is 69 or less (alpha 0.0066, power about 0.99). It asks for a switch when the median lead stays under 20 ms for 5 minutes, or when 3 windows in a row are flagged. `peer_rank.py rotate --current <ip>` then moves to the next ranked peer and logs the restart-to-live seconds; if every ranked peer has been judged unhealthy it stops and tells you to re-run `trial`.
+
+Not done: `capture.py` only writes its CSV at the end of a run, so nothing produces the live `recv_time_ms,lead_ms` stream yet. The monitor logic is tested on synthetic data; I have not run any of this against a real node.
+
 ## 5. Disk pruning
 
 The node writes a lot. [`scripts/prune-node-data.sh`](scripts/prune-node-data.sh) deletes output files older than `KEEP_HOURS` (default 6) in the known output folders, then empty directories:
