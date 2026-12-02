@@ -83,7 +83,7 @@ python3 scripts/peer_rank.py trial 203.0.113.7 203.0.113.8 203.0.113.9 \
 
 # watch a live stream; run rotate when a switch is decided
 python3 scripts/peer_health.py stream.csv \
-    --on-switch "python3 scripts/peer_rank.py rotate --current 203.0.113.7 --restart-cmd '...' --live-cmd '...'"
+    --on-switch "python3 scripts/peer_rank.py rotate --gossip-file ~/hl/override_gossip_config.json --current 203.0.113.7 --restart-cmd '...' --live-cmd '...'"
 # options: --window 140 --p0 0.6 --alpha 0.0066 --min-lead-ms 20 --horizon-s 300 --flagged-windows 3
 # forget the unhealthy list once a peer is healthy again: peer_rank.py rotate --reset
 ```
