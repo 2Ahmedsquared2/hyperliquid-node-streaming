@@ -153,10 +153,10 @@ A hosted provider adds its own network hop, so only your own node (or a Tokyo pe
 ## Tests
 
 ```bash
-pip install pytest ruff && pytest -q && ruff check .
+pip install pytest && pytest -q
 ```
 
-Tests use small synthetic fixtures and need no network. CI also runs shellcheck and a gitleaks secret scan.
+Tests use small synthetic fixtures and need no network.
 
 ## License
 
