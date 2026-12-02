@@ -72,6 +72,22 @@ I did not test paid peering. [0xArchive](https://0xarchive.io) sells it for abou
 
 `scripts/peer_health.py` watches a stream of `recv_time_ms,lead_ms` lines. It cuts it into windows of 140 matched blocks (about 10 s) and counts how many the node saw first. The test is H0 p=0.6 against H1 p=0.4; a window is flagged when that count is 69 or less (alpha 0.0066, power about 0.99). It asks for a switch when the median lead stays under 20 ms for 5 minutes, or when 3 windows in a row are flagged. `peer_rank.py rotate --current <ip>` then moves to the next ranked peer and logs the restart-to-live seconds; if every ranked peer has been judged unhealthy it stops and tells you to re-run `trial`.
 
+Usage (adjust the commands to your setup; `--capture-cmd` must accept `--name --minutes --out-dir`):
+
+```bash
+# rank candidates, 5 minutes each, keep the top 3
+python3 scripts/peer_rank.py trial 203.0.113.7 203.0.113.8 203.0.113.9 \
+    --minutes 5 --top 3 --gossip-file ~/hl/override_gossip_config.json \
+    --restart-cmd "tmux kill-session -t hl; tmux new -d -s hl ~/run-node.sh" \
+    --live-cmd "./check-live.sh" --full-cmd "grep -q 'Peer full' ~/node.log"
+
+# watch a live stream; run rotate when a switch is decided
+python3 scripts/peer_health.py stream.csv \
+    --on-switch "python3 scripts/peer_rank.py rotate --gossip-file ~/hl/override_gossip_config.json --current 203.0.113.7 --restart-cmd '...' --live-cmd '...'"
+# options: --window 140 --p0 0.6 --alpha 0.0066 --min-lead-ms 20 --horizon-s 300 --flagged-windows 3
+# forget the unhealthy list once a peer is healthy again: peer_rank.py rotate --reset
+```
+
 Not done: `capture.py` only writes its CSV at the end of a run, so nothing produces the live `recv_time_ms,lead_ms` stream yet. The monitor logic is tested on synthetic data; I have not run any of this against a real node.
 
 ## 5. Disk pruning
