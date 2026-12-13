@@ -14,4 +14,9 @@
 - Merges: docs-only once checks are green or absent; code after review once checks are green.
 
 ## Latency pass scope
-- This repo, plus: PENDING AHMED (asked which 3 repos are meant by "latency and rust equivalent"; candidates: `async-runtime-latency-study`, `rust-async-runtime-latency`, `low-latency-market-data-feed`).
+Ahmed's answer: the pass covers the three handoff projects.
+- `2Ahmedsquared2/hyperliquid-node-streaming` (this repo)
+- `2Ahmedsquared2/mastra-trading-agents`
+- The Article 2 repo: the async runtime latency study bench repo. Its notes are in `cto/knowledge/article2-runtime-study.md` in `2Ahmedsquared2/reason`; confirm the exact repo name there.
+
+Each project has its own handoff folder, so keep the findings consistent across all three.

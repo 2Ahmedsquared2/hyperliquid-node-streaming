@@ -16,7 +16,7 @@ You are taking over this repo from Reason (CTO). Ahmed is asleep. Work through t
    - Logic flaw (a wrong measurement method, statistic or assumption, or a wrong conclusion): **do not fix it.** Write it up in the morning report for Ahmed, with the evidence and your recommendation.
    - Coding flaw (a bug, a missing check, a wrong edge case): fix it (step 5).
    `05-known-issues-and-decisions.md` lists suspects to start with.
-4. **Latency / Rust-equivalent pass.** Review this repo plus the two related ones listed in `05` (section "Latency pass scope") for latency problems: blocking I/O on hot paths, polling intervals, clock sources, buffering, and the places a Rust version would differ. Report the logic findings and fix the code findings.
+4. **Latency / Rust-equivalent pass.** Review the three handoff projects (this repo, mastra-trading-agents and the Article 2 repo; see `05`, section "Latency pass scope") for latency problems: blocking I/O on hot paths, polling intervals, clock sources, buffering, and the places a Rust version would differ. Report the logic findings and fix the code findings.
 5. **Fix, test, merge.** For each code fix: branch, failing test, fix, `pytest -q`, gitleaks, PR. Merge once the checks are green. A docs-only PR merges once checks are green or absent.
 6. **Continue with the next work** from `03-progress.md` ("Next"), in order.
    - A small, reversible logic question: decide it against the end goal in `01-overview.md`, record the decision, and carry on.
